@@ -1,0 +1,198 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>홍길동 · 디지털 명함</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Segoe UI", Roboto, sans-serif;
+      background-color: #f3f4f6;
+      color: #111827;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 380px;
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 36px 24px 28px;
+      box-shadow: 0 12px 32px rgba(17, 24, 39, 0.08);
+      text-align: center;
+    }
+    .avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 999px;
+      background: #111827;
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+      letter-spacing: -0.02em;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #111827;
+    }
+    .role {
+      margin-top: 6px;
+      font-size: 14px;
+      color: #6b7280;
+    }
+    .btn-save {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 24px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: #111827;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+    .btn-save:active {
+      opacity: 0.85;
+      transform: scale(0.99);
+    }
+    .hint {
+      display: none;
+      margin-top: 10px;
+      font-size: 12px;
+      color: #6b7280;
+      line-height: 1.45;
+    }
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .quick-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 12px 8px;
+      border-radius: 12px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      color: #1f2937;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .quick-btn:active {
+      background: #f3f4f6;
+    }
+    .info-list {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid #f3f4f6;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .info-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+    }
+    .info-label {
+      color: #9ca3af;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    .info-value {
+      color: #1f2937;
+      text-decoration: none;
+      word-break: break-all;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="avatar" aria-hidden="true">홍</div>
+    <h1>홍길동</h1>
+    <p class="role">가나다컴패니2 · 매니저</p>
+
+    <!-- JS Blob / download 속성 / intent 없이 정적 .vcf 파일로 직접 이동 -->
+    <a href="./contact.vcf" class="btn-save">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <line x1="19" y1="8" x2="19" y2="14"/>
+        <line x1="22" y1="11" x2="16" y2="11"/>
+      </svg>
+      <span>연락처 저장</span>
+    </a>
+
+    <p id="androidHint" class="hint">
+      하단 팝업의 <strong>열기</strong>를 누르면 연락처로 바로 가져옵니다.
+    </p>
+
+    <div class="quick-actions">
+      <a href="tel:01012345678" class="quick-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span>전화</span>
+      </a>
+      <a href="sms:01012345678" class="quick-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        <span>문자</span>
+      </a>
+      <a href="mailto:hong@example.com" class="quick-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect width="20" height="16" x="2" y="4" rx="2"/>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+        </svg>
+        <span>이메일</span>
+      </a>
+    </div>
+
+    <div class="info-list">
+      <div class="info-item">
+        <span class="info-label">휴대폰</span>
+        <a href="tel:01012345678" class="info-value">010-1234-5678</a>
+      </div>
+      <div class="info-item">
+        <span class="info-label">이메일</span>
+        <a href="mailto:hong@example.com" class="info-value">hong@example.com</a>
+      </div>
+      <div class="info-item">
+        <span class="info-label">웹사이트</span>
+        <a href="https://example.com" class="info-value" target="_blank" rel="noopener noreferrer">example.com</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    if (/android/i.test(navigator.userAgent)) {
+      document.getElementById("androidHint").style.display = "block";
+    }
+  </script>
+</body>
+</html>
