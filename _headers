@@ -1,4 +1,5 @@
 /*.vcf
   Content-Type: text/vcard; charset=utf-8
-  Content-Disposition: inline; filename="contact.vcf"
+  Content-Disposition: inline; filename="dan.vcf"; filename*=UTF-8''%EB%8B%A8_%EA%B0%80%EB%82%98%EB%8B%A4%EC%BB%B4%ED%8C%A8%EB%8B%882.vcf
+  Cache-Control: no-cache
   X-Content-Type-Options: nosniff
