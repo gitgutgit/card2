@@ -1,0 +1,83 @@
+/* 명함 카드 공용 스타일 (index.html · me.html) */
+:root {
+  --ink: #0f172a;
+  --ink-2: #334155;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --brand: #0b3b8c;
+  --brand-2: #1d5fd6;
+  --bg: #eef0f3;
+}
+/* ── 실물 명함 ── */
+.card-stage { perspective: 1200px; container-type: inline-size; }
+.card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.75 / 1;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(.2,.7,.2,1);
+  cursor: pointer;
+  animation: cardIn 0.8s cubic-bezier(.2,.7,.2,1) both;
+}
+.card.flipped { transform: rotateY(180deg); }
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(14px) rotateX(8deg); }
+  to   { opacity: 1; transform: none; }
+}
+.face {
+  position: absolute; inset: 0;
+  border-radius: 3.8cqw;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(15,23,42,.06), 0 18px 40px rgba(15,23,42,.14);
+}
+.front {
+  background: #fff;
+  padding: 7% 7.5% 6.5%;
+  display: flex;
+  flex-direction: column;
+}
+.front::before {           /* 왼쪽 브랜드 라인 */
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 1.4cqw;
+  background: linear-gradient(180deg, var(--brand-2), var(--brand));
+}
+.brand { display: flex; align-items: center; gap: 2.2cqw; }
+.logo {
+  width: 6cqw; height: 6cqw; border-radius: 1.4cqw;
+  background: linear-gradient(135deg, var(--brand-2), var(--brand));
+  color: #fff; font-size: 3.3cqw; font-weight: 800;
+  display: grid; place-items: center;
+}
+.brand-name { font-size: 3.6cqw; font-weight: 700; letter-spacing: -0.01em; color: var(--ink); }
+.person { margin-top: auto; }
+.name-row { display: flex; align-items: baseline; gap: 2.7cqw; }
+.name { font-size: 8.2cqw; font-weight: 800; letter-spacing: 0.02em; line-height: 1; }
+.title { font-size: 3.6cqw; color: var(--ink-2); font-weight: 600; }
+.dept { margin-top: 1.6cqw; font-size: 3.1cqw; color: var(--muted); letter-spacing: 0.02em; }
+.contact-lines {
+  margin-top: 3.3cqw; padding-top: 2.7cqw;
+  border-top: 1px solid var(--line);
+  display: grid; gap: 0.8cqw;
+  font-size: 3.1cqw; color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.contact-lines b { display: inline-block; width: 3.8cqw; color: var(--brand); font-weight: 700; }
+
+.back {
+  transform: rotateY(180deg);
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgba(255,255,255,.14), transparent 55%),
+    linear-gradient(135deg, var(--brand-2), var(--brand) 60%, #072a66);
+  color: #fff;
+  display: grid; place-items: center;
+  text-align: center;
+}
+.back .logo { width: 12cqw; height: 12cqw; border-radius: 2.7cqw; font-size: 6cqw; background: rgba(255,255,255,.16); margin: 0 auto 2.7cqw; }
+.back .brand-name { color: #fff; font-size: 4.6cqw; }
+.back small { display: block; margin-top: 1.1cqw; font-size: 3cqw; opacity: .7; letter-spacing: .12em; }
+.flip-hint { text-align: center; margin-top: 10px; font-size: 11.5px; color: var(--muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; animation: none; }
+}
